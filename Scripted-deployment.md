@@ -43,8 +43,10 @@ az role assignment list `
 
 Clone the whole repository to a local path. 
 
-## set parameters
+## 1. Set parameters
 Edit the main.bicepparam file with appropriate settings for your environment. 
+
+## 2. Login to Azure
 
 Login to azure:
 ```
@@ -57,7 +59,7 @@ Otherwise, select the subscription with:
 az account set --subscription <subscription-id>
 ```
 
-## run the deployment script. 
+## 3. run the deployment script. 
 
 ```powershell
 ./deploy.ps1 -resourceGroup "<resourcegroupname>" -Location "<azurelocation>" -Basename "jwtissuer-dev"
