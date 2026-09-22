@@ -69,6 +69,10 @@ Add the following settings and set the values:
 | JwtIssuer | set to the address of the function app (this is the value set in the token). ex. https://func-jwtissuer.azurewebsites.net |
 | KeyVaultUri | set to the ULR of the keyvault ex. https://keyvault.vault.azure.net |
 | TokenLifetimeMinutes | set the expiry of the issued token, in minutes. ex. 15 |
+| TokenAudience | specify the token audience to use. This must match the audience in the JWT issued by Entra |
+| useJwtSubject | if specified, the subject from the Entra token is used for the new token. true or false |
+
+The TokenAudience and useJwtSubject paramters allow us to lock down some of the values used in the new issued token. If the TokenAudience is specified, the audience put in the initial request is ignored. Instead, the value specified in the parameter, will be used provided it matches the value in the JWT token issued by Entra. The useJwtSubject will use the subject from the Entra token. If both are set, there is no JSON payload required as the values will be ignored. 
 
 
 ## Grant the managed identity access to request a token from the function app. 
